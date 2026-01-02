@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ôn tập Tin học 11 - Cuối kỳ I</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        padding: 20px;
+        background-color: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      header {
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: white;
+        padding: 25px;
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0 0 10px 0;
+        font-size: 28px;
+      }
+
+      .subtitle {
+        font-size: 16px;
+        opacity: 0.9;
+      }
+
+      .tabs {
+        display: flex;
+        background-color: #f1f1f1;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .tab {
+        flex: 1;
+        padding: 15px 20px;
+        text-align: center;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s;
+        border-right: 1px solid #ddd;
+      }
+
+      .tab:last-child {
+        border-right: none;
+      }
+
+      .tab:hover {
+        background-color: #e9e9e9;
+      }
+
+      .tab.active {
+        background-color: white;
+        color: #1e3c72;
+        border-bottom: 3px solid #1e3c72;
+      }
+
+      .tab-content {
+        display: none;
+        padding: 30px;
+        max-height: 700px;
+        overflow-y: auto;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      .section-title {
+        color: #1e3c72;
+        border-bottom: 2px solid #eaeaea;
+        padding-bottom: 10px;
+        margin-top: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .score-display {
+        background-color: #eef5ff;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+        color: #1e3c72;
+      }
+
+      .questions-container {
+        margin-top: 25px;
+      }
+
+      .question {
+        background-color: #f9f9f9;
+        border-left: 4px solid #4a7dff;
+        padding: 20px;
+        margin-bottom: 15px;
+        border-radius: 0 8px 8px 0;
+      }
+
+      .question-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .question-number {
+        font-weight: bold;
+        color: #1e3c72;
+      }
+
+      .question-text {
+        margin-bottom: 15px;
+        font-weight: 500;
+      }
+
+      .options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .option {
+        padding: 10px 15px;
+        background-color: white;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 14px;
+      }
+
+      .option:hover {
+        background-color: #f0f5ff;
+        border-color: #4a7dff;
+      }
+
+      .option.selected {
+        background-color: #e3eeff;
+        border-color: #1e3c72;
+        font-weight: bold;
+      }
+
+      .true-false-container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-top: 15px;
+      }
+
+      .true-false-option {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .true-false-buttons {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 5px;
+      }
+
+      .tf-btn {
+        flex: 1;
+        padding: 8px 5px;
+        text-align: center;
+        background-color: white;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 13px;
+      }
+
+      .tf-btn.selected-true {
+        background-color: #d4edda;
+        border-color: #28a745;
+        color: #155724;
+      }
+
+      .tf-btn.selected-false {
+        background-color: #f8d7da;
+        border-color: #dc3545;
+        color: #721c24;
+      }
+
+      .option-text {
+        font-size: 13px;
+        line-height: 1.4;
+      }
+
+      .essay-answer {
+        width: 100%;
+        min-height: 80px;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        margin-top: 10px;
+        font-size: 14px;
+        resize: vertical;
+      }
+
+      .hint {
+        background-color: #fff9e6;
+        border-left: 4px solid #ffc107;
+        padding: 12px;
+        margin-top: 10px;
+        border-radius: 0 5px 5px 0;
+        font-size: 13px;
+        display: none;
+      }
+
+      .hint-title {
+        font-weight: bold;
+        color: #856404;
+        margin-bottom: 5px;
+      }
+
+      .button-container {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+        position: sticky;
+        bottom: 0;
+        background-color: white;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.3s;
+        font-size: 14px;
+      }
+
+      .btn-primary {
+        background-color: #1e3c72;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background-color: #153061;
+      }
+
+      .btn-secondary {
+        background-color: #f1f1f1;
+        color: #333;
+      }
+
+      .btn-secondary:hover {
+        background-color: #e0e0e0;
+      }
+
+      .result-panel {
+        background-color: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 20px;
+        display: none;
+      }
+
+      .result-panel.show {
+        display: block;
+      }
+
+      .point-info {
+        font-size: 14px;
+        color: #666;
+        margin-top: 5px;
+      }
+
+      @media (max-width: 768px) {
+        .options {
+          grid-template-columns: 1fr;
+        }
+
+        .true-false-container {
+          grid-template-columns: 1fr;
+        }
+
+        .tab {
+          padding: 12px 10px;
+          font-size: 14px;
+        }
+
+        .tab-content {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>ÔN TẬP TIN HỌC 11 - CUỐI KỲ I, THPT NA RÌ</h1>
+        <div class="subtitle">
+          Đề cương ôn tập với đầy đủ đáp án và tính năng chấm điểm
+        </div>
+      </header>
+
+      <div class="tabs">
+        <div class="tab active" data-tab="tn">Trắc nghiệm khách quan</div>
+        <div class="tab" data-tab="ds">Trắc nghiệm đúng sai</div>
+        <div class="tab" data-tab="tl">Tự luận</div>
+      </div>
+
+      <!-- Tab Trắc nghiệm khách quan -->
+      <div id="tn" class="tab-content active">
+        <h2 class="section-title">
+          Trắc nghiệm khách quan
+          <span class="score-display"
+            >Điểm: <span id="tn-score">0</span>/17.5 (70 câu × 0.25 điểm)</span
+          >
+        </h2>
+        <div class="point-info">Mỗi câu đúng được 0.25 điểm</div>
+
+        <div class="questions-container" id="tn-questions">
+          <!-- Câu hỏi sẽ được thêm bằng JavaScript -->
+        </div>
+
+        <div class="button-container">
+          <button class="btn btn-secondary" onclick="clearTNAnswers()">
+            Xóa đáp án đã chọn
+          </button>
+          <button class="btn btn-primary" onclick="calculateTNScore()">
+            Chấm điểm phần này
+          </button>
+        </div>
+
+        <div id="tn-result" class="result-panel">
+          <!-- Kết quả sẽ hiển thị ở đây -->
+        </div>
+      </div>
+
+      <!-- Tab Trắc nghiệm đúng sai -->
+      <div id="ds" class="tab-content">
+        <h2 class="section-title">
+          Trắc nghiệm đúng sai
+          <span class="score-display"
+            >Điểm: <span id="ds-score">0</span>/10 (10 câu × 1 điểm)</span
+          >
+        </h2>
+        <div class="point-info">
+          Thang điểm: Đúng 1 ý = 0.1 điểm, 2 ý = 0.25 điểm, 3 ý = 0.5 điểm, 4 ý
+          = 1 điểm
+        </div>
+
+        <div class="questions-container" id="ds-questions">
+          <!-- Câu hỏi sẽ được thêm bằng JavaScript -->
+        </div>
+
+        <div class="button-container">
+          <button class="btn btn-secondary" onclick="clearDSAnswers()">
+            Xóa đáp án đã chọn
+          </button>
+          <button class="btn btn-primary" onclick="calculateDSScore()">
+            Chấm điểm phần này
+          </button>
+        </div>
+
+        <div id="ds-result" class="result-panel">
+          <!-- Kết quả sẽ hiển thị ở đây -->
+        </div>
+      </div>
+
+      <!-- Tab Tự luận -->
+      <div id="tl" class="tab-content">
+        <h2 class="section-title">
+          Tự luận
+          <span class="score-display"
+            >Điểm: <span id="tl-score">0</span>/7 (7 câu)</span
+          >
+        </h2>
+        <div class="point-info">
+          Phần tự luận không tính điểm tự động, chỉ có gợi ý đáp án
+        </div>
+
+        <div class="questions-container" id="tl-questions">
+          <!-- Câu hỏi sẽ được thêm bằng JavaScript -->
+        </div>
+
+        <div class="button-container">
+          <button class="btn btn-secondary" onclick="clearTLAnswers()">
+            Xóa câu trả lời
+          </button>
+          <button class="btn btn-primary" onclick="showAllHints()">
+            Xem tất cả gợi ý
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ĐÁP ÁN TRẮC NGHIỆM KHÁCH QUAN (70 câu)
+      const tnAnswers = [
+        "B",
+        "B",
+        "D",
+        "B",
+        "B",
+        "A",
+        "B",
+        "A",
+        "A",
+        "B", // 1-10
+        "C",
+        "A",
+        "B",
+        "A",
+        "C",
+        "B",
+        "B",
+        "A",
+        "A",
+        "D", // 11-20
+        "A",
+        "B",
+        "B",
+        "A",
+        "B",
+        "D",
+        "B",
+        "B",
+        "B",
+        "A", // 21-30
+        "D",
+        "A",
+        "A",
+        "B",
+        "D",
+        "B",
+        "B",
+        "B",
+        "B",
+        "C", // 31-40
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "B",
+        "B",
+        "C",
+        "C",
+        "C", // 41-50
+        "C",
+        "C",
+        "B",
+        "C",
+        "D",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B", // 51-60
+        "C",
+        "C",
+        "A",
+        "C",
+        "D",
+        "A",
+        "A",
+        "D",
+        "A",
+        "B", // 61-70
+      ];
+
+      // Dữ liệu câu hỏi trắc nghiệm khách quan (70 câu)
+      const tnQuestions = [
+        {
+          number: 1,
+          text: "Hệ điều hành nào được phát triển từ mã nguồn mở và ra mắt lần đầu năm 1991?",
+          options: ["Windows", "Linux", "macOS", "Android"],
+        },
+        {
+          number: 2,
+          text: "Hệ điều hành Windows được phát triển bởi công ty nào?",
+          options: ["Apple", "Microsoft", "Google", "IBM"],
+        },
+        {
+          number: 3,
+          text: "Hệ điều hành nào được phát triển dựa trên lõi Linux và được phổ biến trên các thiết bị di động?",
+          options: ["Windows", "macOS", "Linux", "Android"],
+        },
+        {
+          number: 4,
+          text: "Hệ điều hành là gì trong một hệ thống máy tính?",
+          options: [
+            "Bộ vi xử lý",
+            "Phần mềm điều khiển phần cứng",
+            "Ứng dụng",
+            "Thiết bị ngoại vi",
+          ],
+        },
+        {
+          number: 5,
+          text: "Hãy chọn phương án ghép đúng nhất. Hệ điều hành là?",
+          options: [
+            "Phần mềm ứng dụng",
+            "Phần mềm hệ thống",
+            "Phần mềm tiện ích",
+            "Phần mềm công cụ",
+          ],
+        },
+        {
+          number: 6,
+          text: "Chọn phát biểu đúng khi nói về chức năng của hệ điều hành trên máy tính cá nhân?",
+          options: [
+            "Cung cấp môi trường giao tiếp với người sử dụng",
+            "Quét virus",
+            "Cung cấp chức năng xử lí ảnh",
+            "Cung cấp chức năng soạn thảo văn bản",
+          ],
+        },
+        {
+          number: 7,
+          text: "Hệ điều hành thông dụng nhất trên máy tính cá nhân là?",
+          options: ["Apple", "Windows và macOS", "Linux", "Android"],
+        },
+        {
+          number: 8,
+          text: "Chức năng nào KHÔNG PHẢI là chức năng của hệ điều hành?",
+          options: [
+            "Soạn thảo văn bản",
+            "Cung cấp môi trường giao tiếp với người sử dụng",
+            "Quản lí tệp và thư mục",
+            "Cung cấp một số tiện ích giúp nâng cao hiệu quả sử dụng máy tính",
+          ],
+        },
+        {
+          number: 9,
+          text: "Hệ điều hành macOS được phát triển bởi công ty nào?",
+          options: ["Apple", "Microsoft", "Google", "IBM"],
+        },
+        {
+          number: 10,
+          text: "Những điều nào sau đây KHÔNG là đặc điểm của phần mềm nguồn mở?",
+          options: [
+            "Mã nguồn được công khai",
+            "Được dùng miễn phí mã nguồn nhưng phải xin phép",
+            "Được phép dùng, chỉnh sửa không phải xin phép",
+            "Được chuyển giao mã nguồn cho người khác",
+          ],
+        },
+        {
+          number: 11,
+          text: "Điều nào sau đây KHÔNG đúng khi nói về lợi ích của phần mềm nguồn mở?",
+          options: [
+            "Tiết kiệm pin",
+            "Minh bạch, kiểm soát được tình trạng cài mã xấu",
+            "Được sử dụng hoàn toàn tự do không cần tuân thủ một điều kiện gì",
+            "Không bị lệ thuộc vào nhà cung cấp",
+          ],
+        },
+        {
+          number: 12,
+          text: "Đâu là yếu tố chi phí của phần mềm thương mại nguồn đóng?",
+          options: [
+            "Mất chi phí mua phần mềm và phí chuyển giao",
+            "Chỉ mất phí chuyển giao nếu có",
+            "Khó kiểm soát những gì cài cắm bên trong",
+            "Có thể kiểm soát được mã nguồn",
+          ],
+        },
+        {
+          number: 13,
+          text: "Bộ phận nào chuyên thực hiện các phép tính số và logic trong CPU?",
+          options: ["CU", "ALU", "Đồng hồ phát xung", "Register"],
+        },
+        {
+          number: 14,
+          text: "Bộ nhớ nào là vùng nhớ để cho các phần mềm thông thường được nạp vào trước khi chạy chương trình?",
+          options: ["Ram", "Rom", "HDD", "Cache"],
+        },
+        {
+          number: 15,
+          text: "10011011 dãy số nhị phân này nếu là số nguyên dương, thì giá trị là bao nhiêu?",
+          options: ["5", "255", "155", "10"],
+        },
+        {
+          number: 16,
+          text: "Cộng 2 dãy số 1100 và 111 và cho biết dãy số mới là gì?",
+          options: ["1100111", "10011", "1111", "1011"],
+        },
+        {
+          number: 17,
+          text: "Thiết bị nào sau đây là thiết bị vào?",
+          options: ["Màn hình", "Chuột", "Loa", "Máy in"],
+        },
+        {
+          number: 18,
+          text: "Máy in nào sau đây có đặc điểm thích hợp để in ảnh màu, phông bạt quảng cáo với kích thước đa dạng và chi phí thấp?",
+          options: [
+            "Máy in phun",
+            "Máy in laser",
+            "Máy in kim",
+            "Máy in nhiệt",
+          ],
+        },
+        {
+          number: 19,
+          text: "Biết một màn hình có kích thước chiều dài và chiều rộng là 33.1 cm × 20.7 cm, hỏi màn hình đó có kích thước bao nhiêu inch? Biết 1 inch ≈ 2,54 cm.",
+          options: ["15.4 inch", "15 inch", "16.2 inch", "16 inch"],
+        },
+        {
+          number: 20,
+          text: "Thông số của thiết bị màn hình là:",
+          options: [
+            "Kích thước",
+            "Độ phân giải",
+            "Tần số quét",
+            "Tất cả đáp án trên",
+          ],
+        },
+        {
+          number: 21,
+          text: "Đâu là thiết bị vào của máy tính?",
+          options: ["Bàn phím", "Máy in", "Loa", "Tai nghe bluetooth"],
+        },
+        {
+          number: 22,
+          text: "Vì sao nên lưu trữ thông tin trên internet?",
+          options: [
+            "Dung lượng bộ nhớ lớn",
+            "Dung lượng lớn, bảo mật cao, dễ tìm kiếm và tùy chỉnh",
+            "Tính bảo mật cao, có thể tùy chỉnh",
+            "Dễ dàng tìm kiếm",
+          ],
+        },
+        {
+          number: 23,
+          text: "Tải tệp lên ổ đĩa trực tuyến cho người dùng để…?",
+          options: [
+            "Xóa các tệp và file trong máy tính mình đi",
+            "Lưu trữ và sử dụng",
+            "Mua bán thông tin lưu trữ của nhau",
+            "Giải trí",
+          ],
+        },
+        {
+          number: 24,
+          text: "Ưu điểm của việc lưu trữ thông tin trực tuyến là?",
+          options: [
+            "Cho phép chia sẻ thư mục, tệp cho người dùng khác",
+            "Không cho phép chia sẻ thư mục, tệp cho người dùng khác",
+            "Bán được thông tin cho nhau để kiếm tiền",
+            "Thích vào thư mục của ai cũng được",
+          ],
+        },
+        {
+          number: 25,
+          text: "Chủ sở hữu quyết định quyền của người được chia sẻ với ba chế độ?",
+          options: [
+            "Xem, xóa, khôi phục",
+            "Xem, nhận xét, chỉnh sửa",
+            "Xem, mua, bán",
+            "Xem, tải về, lấy tài khoản",
+          ],
+        },
+        {
+          number: 26,
+          text: "Quyền chỉnh sửa là?",
+          options: [
+            "Không đáp án nào đúng",
+            "Là quyền lấy được tài khoản lưu trữ",
+            "Là quyền chỉ cho xem",
+            "Quyền cao nhất cho phép thao tác với thư mục và tệp",
+          ],
+        },
+        {
+          number: 27,
+          text: "Phát biểu nào sau đây đúng?",
+          options: [
+            "Internet chỉ là mạng kết nối các trang thông tin trên phạm vi toàn cầu",
+            "Internet là một mạng các máy tính liên kết với nhau trên toàn cầu",
+            "Internet là mạng truyền hình kết nối các thiết bị nghe nhìn trong phạm vi một quốc gia",
+            "Internet là mạng kết nối các thiết bị có sử dụng chung nguồn điện",
+          ],
+        },
+        {
+          number: 28,
+          text: "Ưu điểm của việc lưu trữ và chia sẻ tệp trên Internet?",
+          options: [
+            "Nhanh chóng, ít mất thời gian",
+            "Nhanh chóng, ít mất thời gian và mọi người đều có thể xem",
+            "Nếu không có internet sẽ không chuyển được",
+            "Mọi người đều có thể xem",
+          ],
+        },
+        {
+          number: 29,
+          text: "Những hành vi, hành động nào sau đây bị nghiêm cấm trong môi trường mạng?",
+          options: [
+            "Sử dụng mật mã để bảo vệ thông tin mạng",
+            "Thực hiện tấn công mạng, khủng bố mạng, gián điệp mạng, tội phạm mạng; gây sự cố, tấn công, xâm nhập, chiếm quyền điều khiển, làm sai lệch, gián đoạn, ngưng trệ, tê liệt hoặc phá hoại hệ thống thông tin quan trọng về an ninh quốc gia",
+            "Nghiên cứu, phân tích thông tin an ninh mạng",
+            "Tuyên truyền cách phòng chống tội phạm trong môi trường mạng",
+          ],
+        },
+        {
+          number: 30,
+          text: "Việc chia sẻ, đăng tải các thông tin sai sự thật gây hoang mang dư luận có phải là hành vi vi phạm pháp luật không?",
+          options: [
+            "Là hành vi vi phạm pháp luật, sẽ bị xử lí hành chính hoặc hình sự tuỳ thuộc vào hậu quả của hành vi đó",
+            "Không vi phạm, mạng xã hội là nơi tự do ngôn luận nên thích nói gì thì nói",
+          ],
+        },
+        {
+          number: 31,
+          text: "Theo em những rủi ro khi các bạn trẻ 'sống ảo' trên mạng xã hội là gì?",
+          options: [
+            "Có thể làm cho người khác buồn phiền vì không được như mình",
+            "Không có rủi ro nào khi 'sống ảo', vì đó chỉ là ở trên mạng xã hội thôi",
+            "Có thể bị lừa đảo, bắt cóc, đánh cắp thông tin hay khiến chúng ta bị xa rời cuộc sống thực tế",
+            "Có thể làm cho người khác buồn phiền, bị lừa đảo, bắt cóc, đánh cắp thông tin hay bị xa rời cuộc sống thực tế và có thể dẫn đến một số hậu quả không lường trước được",
+          ],
+        },
+        {
+          number: 32,
+          text: "Nguyên tắc đầu tiên khi gặp các tình huống lừa đảo cấp bách là:",
+          options: [
+            "Hãy chậm lại",
+            "Kiểm tra ngay",
+            "Dừng lại không gửi",
+            "Thực hiện các yêu cầu đưa ra",
+          ],
+        },
+        {
+          number: 33,
+          text: "Khi có một yêu cầu thanh toán hoặc chuyển tiền, cung cấp thông tin cá nhân ngay lập tức từ số điện thoại lạ chúng ta cần:",
+          options: [
+            "Dừng lại, không gửi",
+            "Chuyển tiền ngay",
+            "Cung cấp thông tin cá nhân",
+            "Cung cấp số tài khoản ngân hàng, mã OTP",
+          ],
+        },
+        {
+          number: 34,
+          text: "Việc làm nào chia sẻ thông tin không an toàn và hợp pháp?",
+          options: [
+            "Tránh đưa những thông tin chưa được kiểm chứng rõ ràng",
+            "Chia sẻ bất kì thông tin nào mà mình thích",
+            "Không đăng những thông tin sai sự thật hoặc những điều làm tổn thương người khác",
+            "Không đăng những thông tin vi phạm pháp luật, trái với chủ trương của Nhà nước",
+          ],
+        },
+        {
+          number: 35,
+          text: "Đâu là những dấu hiệu của các trò lừa đảo trên internet?",
+          options: [
+            "Những lời quảng cáo đánh vào lòng tham vật chất",
+            "Tin nhắn của người lạ hay đại diện cho một tổ chức nào đó liên quan đến tiền bạc",
+            "Những lời giới thiệu gây sự tò mò, hiếu kì",
+            "Tất cả các biểu hiện trên đều đúng",
+          ],
+        },
+        {
+          number: 36,
+          text: "Việc ghi điểm vào sổ điểm được thực hiện thường xuyên, mỗi khi có điểm đánh giá thường xuyên, giữa kì hay cuối kì. Việc ghi chép này gọi là ...",
+          options: [
+            "Lưu trữ dữ liệu",
+            "Cập nhật dữ liệu",
+            "Truy xuất dữ liệu",
+            "Khai thác thông tin",
+          ],
+        },
+        {
+          number: 37,
+          text: "Lưu trữ dữ liệu là ...?",
+          options: [
+            "Quá trình thêm, xóa và chỉnh sửa dữ liệu",
+            "Quá trình ghi (lưu trữ) thông tin (dữ liệu) trong một phương tiện lưu trữ",
+            "Quá trình tìm kiếm, sắp xếp hay lọc ra các dữ liệu theo những tiêu chí nào đó từ dữ liệu đã có",
+            "Quá trình phân tích, thống kê, tính toán từ dữ liệu đã có để được thông tin cần thiết",
+          ],
+        },
+        {
+          number: 38,
+          text: "Cập nhật dữ liệu là ...",
+          options: [
+            "Quá trình ghi (lưu trữ) thông tin (dữ liệu) trong một phương tiện lưu trữ",
+            "Quá trình thêm, xóa và chỉnh sửa dữ liệu",
+            "Quá trình tìm kiếm, sắp xếp hay lọc ra các dữ liệu theo những tiêu chí nào đó từ dữ liệu đã có",
+            "Quá trình phân tích, thống kê, tính toán từ dữ liệu đã có để được thông tin cần thiết",
+          ],
+        },
+        {
+          number: 39,
+          text: "Quá trình thêm, xóa và chỉnh sửa dữ liệu thường được gọi là ...",
+          options: [
+            "Lưu trữ dữ liệu",
+            "Cập nhật dữ liệu",
+            "Truy xuất dữ liệu",
+            "Khai thác thông tin",
+          ],
+        },
+        {
+          number: 40,
+          text: "Quá trình tìm kiếm, sắp xếp hay lọc ra các dữ liệu theo những tiêu chí nào đó từ dữ liệu đã có thường được gọi là ...",
+          options: [
+            "Lưu trữ dữ liệu",
+            "Cập nhật dữ liệu",
+            "Truy xuất dữ liệu",
+            "Khai thác thông tin",
+          ],
+        },
+        {
+          number: 41,
+          text: "Quá trình phân tích, thống kê, tính toán từ dữ liệu đã có để được thông tin cần thiết thường được gọi là ...",
+          options: [
+            "Lưu trữ dữ liệu",
+            "Cập nhật dữ liệu",
+            "Truy xuất dữ liệu",
+            "Khai thác thông tin",
+          ],
+        },
+        {
+          number: 42,
+          text: "Đặc điểm nào dưới đây KHÔNG phải là phổ biến với các bài toán quản lí?",
+          options: [
+            "Phổ biến trong thực tiễn xã hội",
+            "Có mục tiêu là quản lí các đối tượng (con người, vật tư, phương tiện, tiền, hàng hóa, môi trường,…) phục vụ các hoạt động điều hành xã hội hay sản xuất, kinh doanh, dịch vụ",
+            "Đòi hỏi phải thu thập dữ liệu thường xuyên, chính xác và kịp thời; tổng hợp phân tích dữ liệu để có thể có được những thông tin cần thiết phục vụ các yêu cầu quản lí",
+            "Chủ yếu phải giải các phương trình được mô tả bằng các biểu thức toán học phức tạp",
+          ],
+        },
+        {
+          number: 43,
+          text: "Công việc nào dưới đây KHÔNG phải là công việc cập nhật dữ liệu?",
+          options: [
+            "Ghi chép (thêm) dữ liệu mới thu thập được",
+            "Xóa dữ liệu không còn ý nghĩa",
+            "Sửa chữa dữ liệu đã có để đảm bảo tính chính xác của dữ liệu",
+            "Tìm kiếm các dữ liệu thỏa mãn một tiêu chí xác định",
+          ],
+        },
+        {
+          number: 44,
+          text: "Trường hợp phải thu thập dữ liệu thường xuyên với tần suất và khối lượng lớn, người ta thường sử dụng phương pháp thu thập dữ liệu nào dưới đây?",
+          options: [
+            "Dùng thiết bị ghi hình",
+            "Dùng thiết bị ghi âm",
+            "Ghi chép thủ công",
+            "Dùng thiết bị thu thập dữ liệu tự động",
+          ],
+        },
+        {
+          number: 45,
+          text: "Hoạt động quản lí học sinh KHÔNG cần dữ liệu nào?",
+          options: [
+            "Họ và tên học sinh",
+            "SDT học sinh, SDT của phụ huynh",
+            "Địa chỉ của học sinh",
+            "Anh chị em trong gia đình của học sinh",
+          ],
+        },
+        {
+          number: 46,
+          text: "'Tính độc lập dữ liệu' là gì trong cơ sở dữ liệu?",
+          options: [
+            "Dữ liệu được lưu trữ trong một bảng duy nhất để dễ dàng truy xuất",
+            "Dữ liệu được tổ chức hợp lý mà không xét đến các chi tiết lưu trữ vật lý",
+            "Dữ liệu bị khóa để ngăn chặn truy cập trái phép",
+            "Dữ liệu được mã hóa để bảo vệ tính bảo mật",
+          ],
+        },
+        {
+          number: 47,
+          text: "Mục đích của việc tổ chức dữ liệu trong cơ sở dữ liệu là gì?",
+          options: [
+            "Để đảm bảo dữ liệu được lưu trữ trên đám mây",
+            "Để ngăn chặn sự dư thừa và không nhất quán của dữ liệu",
+            "Tự động cập nhật dữ liệu theo thời gian thực",
+            "Để hạn chế quyền truy cập vào dữ liệu cụ thể",
+          ],
+        },
+        {
+          number: 48,
+          text: "'Tính toàn vẹn' đề cập đến điều gì trong cơ sở dữ liệu?",
+          options: [
+            "Dữ liệu được mã hóa an toàn",
+            "Dữ liệu được sắp xếp dưới dạng bảng và cột",
+            "Dữ liệu chính xác, nhất quán và không có sai sót",
+            "Nhiều người dùng có thể truy cập dữ liệu đồng thời",
+          ],
+        },
+        {
+          number: 49,
+          text: "Điều nào sau đây mô tả đúng nhất về 'tính nhất quán' trong cơ sở dữ liệu?",
+          options: [
+            "Dữ liệu được lưu trữ ở nhiều vị trí để dự phòng",
+            "Dữ liệu được sao lưu thường xuyên để phục hồi sự cố",
+            "Dữ liệu được truy xuất và thao tác hiệu quả bởi nhiều người dùng đồng thời",
+            "Dữ liệu được nén để giảm dung lượng lưu trữ",
+          ],
+        },
+        {
+          number: 50,
+          text: "Mục đích của 'lập chỉ mục dữ liệu' trong cơ sở dữ liệu là gì?",
+          options: [
+            "Dùng làm định danh duy nhất cho mỗi bản ghi trong bảng",
+            "Để lưu trữ dữ liệu chính của cơ sở dữ liệu",
+            "Để cải thiện tốc độ truy xuất dữ liệu bằng cách tạo cấu trúc dữ liệu để tìm kiếm nhanh hơn",
+            "Để tạo bản sao lưu cơ sở dữ liệu",
+          ],
+        },
+        {
+          number: 51,
+          text: "'Bảo mật và an toàn' nghĩa là gì trong ngữ cảnh cơ sở dữ liệu?",
+          options: [
+            "Dữ liệu được tổ chức theo cách có cấu trúc",
+            "Dữ liệu được lưu trữ và truy xuất hiệu quả",
+            "Dữ liệu được bảo vệ khỏi sự truy cập, sửa đổi hoặc tiết lộ trái phép",
+            "Dữ liệu được truy cập đồng thời bởi nhiều người dùng",
+          ],
+        },
+        {
+          number: 52,
+          text: "Điều nào sau đây mô tả đúng nhất về 'chuẩn hóa dữ liệu'?",
+          options: [
+            "Để lưu trữ tất cả dữ liệu trong một bảng duy nhất",
+            "Để tổ chức dữ liệu một cách hợp lý mà không tính đến lưu trữ vật lý",
+            "Để giảm dư thừa dữ liệu và cải thiện tổ chức dữ liệu",
+            "Để mã hóa dữ liệu nhằm mục đích bảo mật",
+          ],
+        },
+        {
+          number: 53,
+          text: "Biện pháp nào thường được sử dụng để bảo vệ bí mật dữ liệu trong cơ sở dữ liệu?",
+          options: [
+            "Chuẩn hóa dữ liệu",
+            "Mã hóa dữ liệu",
+            "Dữ liệu đồng thời",
+            "Lập chỉ mục dữ liệu",
+          ],
+        },
+        {
+          number: 54,
+          text: "Cơ sở dữ liệu là gì?",
+          options: [
+            "Sự thu thập thông tin có tổ chức không thể truy cập, cập nhật và quản lý",
+            "Dữ liệu hoặc thông tin được thu thập một cách không tổ chức",
+            "Tập hợp dữ liệu hoặc thông tin có tổ chức có thể truy cập, cập nhật và quản lý",
+            "Các dữ liệu thu thập có tổ chức không thể cập nhật",
+          ],
+        },
+        {
+          number: 55,
+          text: "Vì sao cần lưu trữ dữ liệu độc lập với phần mềm khai thác dữ liệu?",
+          options: [
+            "Để nâng cao hiệu quả thuật toán khai thác dữ liệu",
+            "Để giảm thiểu chi phí lưu trữ dữ liệu",
+            "Để ngăn chặn truy cập trái phép vào dữ liệu nhạy cảm",
+            "Đảm bảo tích hợp liền mạch giữa lưu trữ dữ liệu và khai thác dữ liệu",
+          ],
+        },
+        {
+          number: 56,
+          text: "'Một người dùng máy tính cá nhân để quản lí thu, chi của gia đình' thì chọn kiến trúc nào của hệ CSDL cho phù hợp?",
+          options: [
+            "Tập trung",
+            "Phân tán",
+            "Vừa tập trung vừa phân tán",
+            "Kiểu kiến trúc nhiều tầng",
+          ],
+        },
+        {
+          number: 57,
+          text: "Em hãy cho biết ý kiến nào là đúng. Trong giờ ôn tập về hệ CSDL, các bạn trong lớp thảo luận rất hăng hái. Để cập đến vai trò của máy khách trong hệ CSDL khách-chủ, có rất nhiều bạn phát biểu:",
+          options: [
+            "Có nhiệm vụ kiểm tra quyền được truy cập vào CSDL",
+            "Có quyền xin được cấp phát tài nguyên",
+            "Không được phép quản lí các giao diện khi thực hiện các chương trình ứng dụng khai thác CSDL",
+          ],
+        },
+        {
+          number: 58,
+          text: "CSDL đặt tại một máy, các thành phần của hệ QTCSDL tương tác với nhau tạo nên hệ thống gồm thành phần yêu cầu tài nguyên và thành phần cấp tài nguyên, có trong kiến trúc hệ CSDL nào?",
+          options: [
+            "Hệ CSDL phân tán",
+            "Hệ CSDL khách - chủ",
+            "Hệ CSDL trung tâm",
+            "Hệ CSDL cá nhân",
+          ],
+        },
+        {
+          number: 59,
+          text: "Hệ thống đăng kí và bán vé máy bay sử dụng kiến trúc hệ CSDL nào?",
+          options: [
+            "Hệ CSDL phân tán",
+            "Hệ CSDL khách - chủ",
+            "Hệ CSDL trung tâm",
+            "Hệ CSDL cá nhân",
+          ],
+        },
+        {
+          number: 60,
+          text: "Hãy chọn phát biểu đúng khi nói về hệ CSDL tập trung:",
+          options: [
+            "Trong hệ CSDL khách-chủ, máy khách được bổ sung dễ dàng",
+            "Hệ CSDL khách-chủ có hiệu năng hoạt động thấp hơn hệ CSDL trung tâm",
+            "Hệ CSDL cá nhân có tính an toàn cao hơn hệ CSDL trung tâm",
+            "Hệ CSDL cá nhân có thể cho nhiều người truy cập cùng lúc",
+          ],
+        },
+        {
+          number: 61,
+          text: "Khi dữ liệu tập trung tại một trạm, những người dùng trên các trạm khác có thể truy cập được dữ liệu này, ta nói đó là hệ CSDL gì?",
+          options: [
+            "Hệ CSDL cá nhân",
+            "Hệ CSDL tập trung xử lí phân tán",
+            "Hệ CSDL phân tán xử lí tập trung",
+            "Hệ QTCSDL phân tán",
+          ],
+        },
+        {
+          number: 62,
+          text: "Hệ CSDL có một người dùng được gọi là gì?",
+          options: [
+            "Hệ CSDL phân tán",
+            "Hệ CSDL cá nhân",
+            "Hệ CSDL trung tâm",
+            "Hệ CSDL khách chủ",
+          ],
+        },
+        {
+          number: 63,
+          text: "CSDL quan hệ là:",
+          options: [
+            "Là CSDL lưu trữ dữ liệu dưới dạng các bảng có quan hệ với nhau",
+            "Mô hình dữ liệu quan hệ nhiều bảng với nhau",
+            "Mô hình hướng đối tượng trong bảng",
+            "Mô hình cơ sở quan hệ CSDL",
+          ],
+        },
+        {
+          number: 64,
+          text: "Trong mô hình quan hệ, về mặt cấu trúc thì dữ liệu được thể hiện trong các:",
+          options: [
+            "Cột (Field)",
+            "Hàng (Record)",
+            "Bảng (Table)",
+            "Báo cáo (Report)",
+          ],
+        },
+        {
+          number: 65,
+          text: "Thao tác trên dữ liệu có thể là:",
+          options: [
+            "Sửa bản ghi",
+            "Xoá bản ghi",
+            "Thêm bản ghi",
+            "Tất cả đáp án trên",
+          ],
+        },
+        {
+          number: 66,
+          text: "Trường là?",
+          options: [
+            "Thể hiện thuộc tính của đối tượng được quản lí trong bảng",
+            "Phần mềm dùng để tạo lập, cập nhật và khai thác CSDL quan hệ",
+            "Phần mềm Microsoft Access",
+            "Phần mềm để giải các bài toán quản lí có chứa các quan hệ giữa các dữ liệu",
+          ],
+        },
+        {
+          number: 67,
+          text: "Bản ghi là?",
+          options: [
+            "Tập hợp các thông tin về một đối tượng cụ thể được quản lí trong bảng",
+            "Tập hợp các dữ liệu về một đối tượng cụ thể được quản lí trong bảng",
+            "Tập hợp các thông tin về nhiều đối tượng cụ thể được quản lí trong bảng",
+            "Tập hợp các thông tin về một trường cụ thể được quản lí trong bảng",
+          ],
+        },
+        {
+          number: 68,
+          text: "Trường SBD thường có giá trị là?",
+          options: [
+            "Các số nguyên",
+            "Số âm",
+            "Kí tự đặc biệt",
+            "Các kí tự và chữ số",
+          ],
+        },
+        {
+          number: 69,
+          text: "Giả sử một bảng có 2 trường Aid và TenNS (họ tên) thì nên chọn trường Aid làm khoá chính hơn vì.",
+          options: [
+            "Trường Aid là duy nhất, trong khi đó trường TenNS không phải là duy nhất",
+            "Trường Aid là kiểu số, trong khi đó trường TenNS không phải là kiểu số",
+            "Trường Aid đứng trước trường TenNS",
+            "Trường Aid là trường ngắn hơn",
+          ],
+        },
+        {
+          number: 70,
+          text: "Cho các bảng sau: Nhacsi(Aid, TenNS), Casi(Sid, TenCS), Bannhac(Mid, Aid, TenBN). Để biết trường ca Sông Lô do ai sáng tác cần những bảng nào?",
+          options: [
+            "Nhacsi",
+            "Nhacsi, Bannhac",
+            "Nhacsi, casi",
+            "Bannhac, casi",
+          ],
+        },
+      ];
+
+      // Dữ liệu câu hỏi trắc nghiệm đúng sai (10 câu đầy đủ)
+      const dsQuestions = [
+        {
+          number: 1,
+          text: "Ứng xử trong môi trường số bao gồm các quy tắc: Tôn trọng, tuân thủ pháp luật; Lành mạnh; An toàn, bảo mật thông tin; Trách nhiệm. Dưới đây là một số hành động thể hiện tuân thủ quy tắc ứng xử trong môi trường số:",
+          options: [
+            "a. Bạn A thấy một người mà mình ghét là B đăng ảnh lên Facebook. Bạn ấy đã dùng những ngôn từ gây thù hận, kích động để chê bai bạn B ấy.",
+            "b. Báo cáo những thông tin giả, sai sự thật trên mạng khi bắt gặp",
+            "c. Quảng bá những hình ảnh đẹp của con người địa phương của em.",
+            "d. Chia sẻ tất cả thông tin cá nhân của mình lên mạng xã hội để mọi người biết đến mình nhiều hơn.",
+          ],
+          correct: [false, true, true, false],
+        },
+        {
+          number: 2,
+          text: "Lợi dụng nhu cầu mua sắm online tăng cao, một số đối tượng đã tạo các trang web giả mạo và gửi đường liên kết truy cập các trang web lừa đảo này qua tin nhắn SMS, thư điện tử,... hoặc gọi điện thoại hướng dẫn khách hàng thực hiện giao dịch mua những món hàng 'giá rẻ bất ngờ', thậm chí 'miễn phí', so với các hàng hoá cùng chủng loại từ các siêu thị uy tín nhằm chiếm đoạt tiền của khách hàng trong thẻ cũng như tài khoản. Nếu gặp phải tình huống lừa đảo như trên, em nên:",
+          options: [
+            "a. Cung cấp ngay những thông tin được yêu cầu.",
+            "b. Kiểm tra xem các liên kết trên trang web có tồn tại, nội dung các trang web có phong phú, trình bày cẩn thận không.",
+            "c. Không vội vàng thanh toán mà chưa xác minh, nhất là những yêu cầu thanh toán ngay bằng chuyển khoản.",
+            "d. Khi mua bán hàng trên mạng nên chọn phương thức 'nhận hàng - trả tiền'",
+          ],
+          correct: [false, true, true, true],
+        },
+        {
+          number: 3,
+          text: "Dưới đây là các ví dụ cho việc thu thập dữ liệu tự động:",
+          options: [
+            "a. Ở siêu thị, khi thanh toán, nhân viên sẽ dùng máy quét mã vạch trên sản phẩm để lấy thông tin thanh toán.",
+            "b. Người bán thịt cân thịt bằng cân điện tử sau đó dùng công thức tính tiền: khối lượng thịt (kg) * giá thịt (đồng/kg).",
+            "c. Cô giáo cho học sinh làm bài trắc nghiệm trên form, hệ thống tự động tính điểm và đưa ra tổng quan về bài kiểm tra của cả lớp.",
+            "d. Mendel nghiên cứu di truyền bằng cách ghi lại số liệu các phép lai và thực hiện các phép tính, phân tích trên giấy.",
+          ],
+          correct: [true, false, true, false],
+        },
+        {
+          number: 4,
+          text: "Dưới đây là các phép so sánh sơ bộ về thao tác truy xuất dữ liệu và khai thác thông tin.",
+          options: [
+            "a. Trên cùng một dữ liệu, người dùng đồng thời có thể truy xuất dữ liệu và khai thác thông tin.",
+            "b. Truy xuất dữ liệu là đưa ra cho người xem những thông tin có sẵn, còn khai thác thông tin là thực hiện các phép tính biến đổi thông tin đó.",
+            "c. Trên cùng một dữ liệu, chỉ có thể thực hiện một phương pháp truy xuất hoặc khai thác.",
+            "d. Truy xuất và khai thác chỉ là tên gọi khác nhau của cùng một phương pháp.",
+          ],
+          correct: [false, true, false, false],
+        },
+        {
+          number: 5,
+          text: "Trong quá trình lưu trữ và khai thác dữ liệu điểm môn học, người ta dùng tệp văn bản để lưu danh sách lớp học và bảng điểm. Khi thay đổi cách ghi dữ liệu trong tệp, các chương trình xử lý dữ liệu cũng cần chỉnh sửa theo. Điều này phản ánh sự phụ thuộc giữa chương trình và dữ liệu. Dưới đây là một số phát biểu liên quan đến tính độc lập dữ liệu trong CSDL.",
+          options: [
+            "a. Khi phần mềm phải sửa đổi mỗi khi thay đổi dữ liệu, chứng tỏ thiếu tính độc lập dữ liệu.",
+            "b. Tính độc lập dữ liệu giúp giảm công sức sửa phần mềm khi thay đổi cấu trúc lưu trữ.",
+            "c. Cần viết chương trình thật chi tiết theo từng dòng dữ liệu để đảm bảo tính độc lập.",
+            "d. CSDL được thiết kế có tính độc lập cao sẽ dễ dàng thích ứng với các thay đổi về nội dung và cấu trúc.",
+          ],
+          correct: [true, true, false, true],
+        },
+        {
+          number: 6,
+          text: "CSDL bảng điểm được tổ chức với các cột điểm theo đúng chuẩn (điểm thường xuyên, giữa kỳ, cuối kỳ), giới hạn điểm từ 0 đến 10. Hãy xác định các phát biểu đúng về tính toàn vẹn dữ liệu.",
+          options: [
+            "a. Điểm âm hoặc lớn hơn 10 nếu được nhập vào sẽ làm sai lệch thông tin và vi phạm tính toàn vẹn.",
+            "b. Các ràng buộc kiểu dữ liệu và giới hạn giá trị giúp đảm bảo tính toàn vẹn trong CSDL.",
+            "c. Mọi giá trị dữ liệu trong bảng đều hợp lệ miễn là người dùng nhập đúng định dạng.",
+            "d. CSDL có tính toàn vẹn cao sẽ giúp dữ liệu phản ánh đúng thực tế và giảm lỗi nhập liệu.",
+          ],
+          correct: [true, true, false, true],
+        },
+        {
+          number: 7,
+          text: "'Hệ quản trị cơ sở dữ liệu (QTCSDL) là một phần mềm giúp lưu trữ, cập nhật, truy xuất, đảm bảo an toàn và bảo mật dữ liệu'. Dưới đây là các phát biểu về vai trò và chức năng của hệ QTCSDL:",
+          options: [
+            "a. Hệ QTCSDL chỉ dùng để tạo lập và chỉnh sửa dữ liệu, không có vai trò trong truy xuất.",
+            "b. Hệ QTCSDL hỗ trợ người dùng cập nhật, xoá, thêm dữ liệu và kiểm tra tính đúng đắn.",
+            "c. Hệ QTCSDL cung cấp công cụ sao lưu dữ liệu để phòng ngừa mất mát.",
+            "d. Người dùng luôn cần viết chương trình mới để truy xuất dữ liệu từ hệ QTCSDL.",
+          ],
+          correct: [false, true, true, false],
+        },
+        {
+          number: 8,
+          text: "Một cơ sở dữ liệu học tập có bảng Hocsinh gồm các trường: hoten, soCCCD, soThe, ngaysinh, diachi. Giáo viên muốn đảm bảo mỗi học sinh có một định danh duy nhất. Dưới đây là một số nhận định về khoá chính cho bảng này.",
+          options: [
+            "a. Có thể chọn số thẻ học sinh (soThe) làm khoá chính.",
+            "b. Nếu số CCCD là duy nhất và ổn định, nó có thể làm khoá chính.",
+            "c. Họ tên và địa chỉ có thể dùng làm khoá chính vì mỗi học sinh có thể khác nhau.",
+            "d. Nên chọn trường ngắn gọn, ít trùng lặp để làm khoá chính.",
+          ],
+          correct: [true, true, false, true],
+        },
+        {
+          number: 9,
+          text: "Một cơ sở dữ liệu âm nhạc gồm bảng Nhacsi (Aid, TenNS) và bảng Bannhac (Mid, Aid, TenBN). Dưới đây là các phát biểu về khoá chính và liên kết giữa hai bảng.",
+          options: [
+            "a. Aid trong bảng Bannhac là khoá chính.",
+            "b. Mid là khoá chính trong bảng Bannhac.",
+            "c. Aid là khoá ngoài trong bảng Bannhac, liên kết với bảng Nhacsi.",
+            "d. Có thể liên kết bảng Bannhac với bảng Nhacsi theo khoá Aid để truy xuất tên nhạc sĩ.",
+          ],
+          correct: [false, true, true, true],
+        },
+        {
+          number: 10,
+          text: "Xét cơ sở dữ liệu gồm ba bảng: Hocsinh (soThe, hoten), Monhoc (maMon, tenMon), Diem (soThe, maMon, nam, hockey, loadtiem, diemSo). Dưới đây là các nhận định liên quan đến khoá chính và khoá ngoài trong các bảng.",
+          options: [
+            "a. Trường soThe trong bảng Diem là khoá ngoài liên kết tới bảng Hocsinh.",
+            "b. Khoá chính của bảng Diem có thể là tổ hợp các trường: soThe, maMon, nam, hockey, loadtiem.",
+            "c. Trường tenMon có thể dùng làm khoá chính trong bảng Monhoc.",
+            "d. Trường maMon trong bảng Diem là khoá ngoài liên kết tới bảng Monhoc.",
+          ],
+          correct: [true, true, false, true],
+        },
+      ];
+
+      // Dữ liệu câu hỏi tự luận (7 câu đầy đủ)
+      const tlQuestions = [
+        {
+          number: 1,
+          text: "Cập nhật dữ liệu là gì?",
+          hint: "Việc thêm, xóa và chỉnh sửa dữ liệu là những công việc thường được thực hiện với dữ liệu của tất cả các bài toán quản lí và chúng được gọi chung là cập nhật dữ liệu.",
+        },
+        {
+          number: 2,
+          text: "Truy xuất dữ liệu là gì?",
+          hint: "Việc tìm kiếm, sắp xếp hay lọc ra các dữ liệu theo những tiêu chí nào đó từ dữ liệu đã có thường được gọi là truy xuất dữ liệu.",
+        },
+        {
+          number: 3,
+          text: "Trường dữ liệu là gì?",
+          hint: "Trường dữ liệu trong cơ sở dữ liệu là các thành phần cơ bản tạo nên một bản ghi hoặc một đối tượng. Chúng chứa thông tin về các thuộc tính cụ thể của đối tượng, như tên, địa chỉ, số điện thoại, hoặc bất kỳ thông tin nào khác liên quan. Mỗi trường dữ liệu chứa một giá trị duy nhất và có kiểu dữ liệu xác định, như chuỗi ký tự, số nguyên, hay ngày tháng.",
+        },
+        {
+          number: 4,
+          text: "Hệ QTCSDL và hệ CSDL khác nhau như thế nào?",
+          hint: "Nói đơn giản, cơ sở dữ liệu chính là tập hợp các dữ liệu khác nhau được lưu vào máy tính theo một cấu trúc và logic nhất định. Còn hệ quản trị cơ sở dữ liệu chính là phần mềm dùng để tạo lập, tìm kiếm, lưu trữ,… cơ sở dữ liệu.",
+        },
+        {
+          number: 5,
+          text: "Hệ CSDL tập trung và hệ CSDL phân tán khác nhau như thế nào?",
+          hint: "Hệ cơ sở dữ liệu tập trung: Toàn bộ CSDL được lưu ở một máy tính (có thể bao gồm một hoặc nhiều máy được điều hành chung như một máy). Hệ cơ sở dữ liệu phân tán: Dữ liệu không lưu trữ tập trung ở một máy mà được lưu trữ ở nhiều máy trên mạng và được tổ chức thành những CSDL con.",
+        },
+        {
+          number: 6,
+          text: "Mô hình CSDL quan hệ là gì?",
+          hint: "Mô hình cơ sở dữ liệu quan hệ là một loại mô hình dữ liệu xác định cấu trúc logic của cơ sở dữ liệu và xác định một cách cơ bản cách thức dữ liệu có thể được lưu trữ, sắp xếp và thao tác. Nó sử dụng định dạng dựa trên bảng.",
+        },
+        {
+          number: 7,
+          text: "Định nghĩa khoá chính là gì? Từ CSDL dưới đây hãy chọn một khoá chính cho bảng Bản nhạc?",
+          hint: "Khoá chính là một hoặc nhiều trường (cột) trong bảng có giá trị duy nhất cho mỗi bản ghi, dùng để định danh duy nhất cho mỗi bản ghi. Từ CSDL đã cho, nên chọn trường Mid làm khoá chính cho bảng Bannhac vì nó có giá trị duy nhất cho mỗi bản nhạc.",
+        },
+      ];
+
+      // Khởi tạo trang
+      document.addEventListener("DOMContentLoaded", function () {
+        initTabs();
+        renderTNQuestions();
+        renderDSQuestions();
+        renderTLQuestions();
+      });
+
+      // Xử lý tab
+      function initTabs() {
+        const tabs = document.querySelectorAll(".tab");
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", function () {
+            const tabId = this.getAttribute("data-tab");
+
+            // Ẩn tất cả tab content và xóa class active
+            document.querySelectorAll(".tab-content").forEach((content) => {
+              content.classList.remove("active");
+            });
+
+            document.querySelectorAll(".tab").forEach((tab) => {
+              tab.classList.remove("active");
+            });
+
+            // Hiển thị tab content được chọn
+            document.getElementById(tabId).classList.add("active");
+            this.classList.add("active");
+          });
+        });
+      }
+
+      // Hiển thị câu hỏi trắc nghiệm khách quan
+      function renderTNQuestions() {
+        const container = document.getElementById("tn-questions");
+
+        tnQuestions.forEach((q, index) => {
+          const questionElement = document.createElement("div");
+          questionElement.className = "question";
+          questionElement.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-number">Câu ${q.number}:</div>
+                    </div>
+                    <div class="question-text">${q.text}</div>
+                    <div class="options">
+                        ${q.options
+                          .map(
+                            (option, i) => `
+                            <div class="option" data-question="${index}" data-option="${i}">${String.fromCharCode(
+                              65 + i
+                            )}. ${option}</div>
+                        `
+                          )
+                          .join("")}
+                    </div>
+                `;
+          container.appendChild(questionElement);
+        });
+
+        // Thêm sự kiện click cho các lựa chọn
+        document.querySelectorAll("#tn-questions .option").forEach((option) => {
+          option.addEventListener("click", function () {
+            const questionIndex = parseInt(this.getAttribute("data-question"));
+
+            // Xóa lựa chọn trước đó trong cùng câu hỏi
+            document
+              .querySelectorAll(
+                `#tn-questions .option[data-question="${questionIndex}"]`
+              )
+              .forEach((opt) => {
+                opt.classList.remove("selected");
+              });
+
+            // Thêm lựa chọn mới
+            this.classList.add("selected");
+          });
+        });
+      }
+
+      // Hiển thị câu hỏi trắc nghiệm đúng sai
+      function renderDSQuestions() {
+        const container = document.getElementById("ds-questions");
+
+        dsQuestions.forEach((q, qIndex) => {
+          const questionElement = document.createElement("div");
+          questionElement.className = "question";
+
+          let optionsHTML = "";
+          q.options.forEach((option, oIndex) => {
+            optionsHTML += `
+                        <div class="true-false-option">
+                            <div class="option-text">${option}</div>
+                            <div class="true-false-buttons">
+                                <div class="tf-btn" data-question="${qIndex}" data-option="${oIndex}" data-value="true">Đúng</div>
+                                <div class="tf-btn" data-question="${qIndex}" data-option="${oIndex}" data-value="false">Sai</div>
+                            </div>
+                        </div>
+                    `;
+          });
+
+          questionElement.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-number">Câu ${q.number}:</div>
+                    </div>
+                    <div class="question-text">${q.text}</div>
+                    <div class="true-false-container">
+                        ${optionsHTML}
+                    </div>
+                `;
+          container.appendChild(questionElement);
+        });
+
+        // Thêm sự kiện click cho các nút đúng/sai
+        document.querySelectorAll("#ds-questions .tf-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const questionIndex = parseInt(this.getAttribute("data-question"));
+            const optionIndex = parseInt(this.getAttribute("data-option"));
+            const value = this.getAttribute("data-value");
+
+            // Xóa lựa chọn trước đó trong cùng ý
+            const buttons = document.querySelectorAll(
+              `#ds-questions .tf-btn[data-question="${questionIndex}"][data-option="${optionIndex}"]`
+            );
+            buttons.forEach((b) => {
+              b.classList.remove("selected-true", "selected-false");
+            });
+
+            // Thêm lựa chọn mới
+            if (value === "true") {
+              this.classList.add("selected-true");
+            } else {
+              this.classList.add("selected-false");
+            }
+          });
+        });
+      }
+
+      // Hiển thị câu hỏi tự luận
+      function renderTLQuestions() {
+        const container = document.getElementById("tl-questions");
+
+        tlQuestions.forEach((q) => {
+          const questionElement = document.createElement("div");
+          questionElement.className = "question";
+          questionElement.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-number">Câu ${q.number}:</div>
+                    </div>
+                    <div class="question-text">${q.text}</div>
+                    <textarea class="essay-answer" id="tl-answer-${q.number}" placeholder="Nhập câu trả lời của bạn..."></textarea>
+                    <div class="hint" id="hint-${q.number}" style="display: none;">
+                        <div class="hint-title">Gợi ý đáp án:</div>
+                        ${q.hint}
+                    </div>
+                    <button class="btn btn-secondary" style="margin-top: 10px; font-size: 14px;" onclick="toggleHint(${q.number})">Xem gợi ý</button>
+                `;
+          container.appendChild(questionElement);
+        });
+      }
+
+      // Hiển thị/ẩn gợi ý cho câu tự luận
+      function toggleHint(questionNum) {
+        const hint = document.getElementById(`hint-${questionNum}`);
+        const currentDisplay = hint.style.display;
+        hint.style.display =
+          currentDisplay === "none" || currentDisplay === "" ? "block" : "none";
+
+        const button = hint.nextElementSibling;
+        button.textContent =
+          hint.style.display === "block" ? "Ẩn gợi ý" : "Xem gợi ý";
+      }
+
+      // Hiển thị tất cả gợi ý
+      function showAllHints() {
+        for (let i = 1; i <= tlQuestions.length; i++) {
+          const hint = document.getElementById(`hint-${i}`);
+          if (hint) {
+            hint.style.display = "block";
+            const button = hint.nextElementSibling;
+            if (button) button.textContent = "Ẩn gợi ý";
+          }
+        }
+      }
+
+      // Tính điểm trắc nghiệm khách quan
+      function calculateTNScore() {
+        let score = 0;
+        let correctCount = 0;
+        const totalQuestions = tnQuestions.length;
+
+        // Duyệt qua từng câu hỏi
+        for (let i = 0; i < totalQuestions; i++) {
+          const selectedOption = document.querySelector(
+            `#tn-questions .option[data-question="${i}"].selected`
+          );
+
+          if (selectedOption) {
+            const selectedIndex = parseInt(
+              selectedOption.getAttribute("data-option")
+            );
+            const correctAnswerIndex = getCorrectAnswerIndex(tnAnswers[i]);
+
+            if (selectedIndex === correctAnswerIndex) {
+              score += 0.25;
+              correctCount++;
+            }
+          }
+        }
+
+        // Hiển thị điểm
+        document.getElementById("tn-score").textContent = score.toFixed(2);
+
+        // Hiển thị kết quả chi tiết
+        const resultPanel = document.getElementById("tn-result");
+        resultPanel.innerHTML = `
+                <h3>Kết quả chấm điểm</h3>
+                <p>Bạn đã trả lời đúng <strong>${correctCount}/${totalQuestions}</strong> câu hỏi.</p>
+                <p>Tổng điểm: <strong>${score.toFixed(2)}</strong> / ${(
+          totalQuestions * 0.25
+        ).toFixed(2)} điểm</p>
+                <p>Tỷ lệ: <strong>${(
+                  (correctCount / totalQuestions) *
+                  100
+                ).toFixed(1)}%</strong></p>
+                <div style="margin-top: 15px;">
+                    <button class="btn btn-secondary" style="padding: 8px 15px; font-size: 13px;" onclick="showTNAnswers()">Xem đáp án đúng</button>
+                </div>
+                <div id="tn-answers-list" style="display: none; margin-top: 15px; padding: 15px; background-color: #e8f4f8; border-radius: 5px;"></div>
+            `;
+        resultPanel.classList.add("show");
+      }
+
+      // Tính điểm trắc nghiệm đúng sai
+      function calculateDSScore() {
+        let totalScore = 0;
+        let detailedResults = [];
+
+        dsQuestions.forEach((q, index) => {
+          let correctAnswers = 0;
+          let userAnswers = [];
+
+          // Thu thập đáp án người dùng chọn
+          for (
+            let optionIndex = 0;
+            optionIndex < q.options.length;
+            optionIndex++
+          ) {
+            const selectedOption = document.querySelector(
+              `#ds-questions .tf-btn[data-question="${index}"][data-option="${optionIndex}"].selected-true, #ds-questions .tf-btn[data-question="${index}"][data-option="${optionIndex}"].selected-false`
+            );
+
+            if (selectedOption) {
+              const userAnswer =
+                selectedOption.classList.contains("selected-true");
+              userAnswers.push(userAnswer);
+
+              // So sánh với đáp án đúng
+              if (userAnswer === q.correct[optionIndex]) {
+                correctAnswers++;
+              }
+            } else {
+              userAnswers.push(null);
+            }
+          }
+
+          // Tính điểm theo thang điểm
+          let questionScore = 0;
+          if (correctAnswers === 1) questionScore = 0.1;
+          else if (correctAnswers === 2) questionScore = 0.25;
+          else if (correctAnswers === 3) questionScore = 0.5;
+          else if (correctAnswers === 4) questionScore = 1.0;
+
+          totalScore += questionScore;
+
+          // Lưu kết quả chi tiết
+          detailedResults.push({
+            questionNum: q.number,
+            correctAnswers,
+            totalOptions: q.options.length,
+            score: questionScore,
+          });
+        });
+
+        // Hiển thị điểm
+        document.getElementById("ds-score").textContent = totalScore.toFixed(2);
+
+        // Hiển thị kết quả chi tiết
+        const resultPanel = document.getElementById("ds-result");
+        let resultHTML = `<h3>Kết quả chấm điểm</h3>`;
+        resultHTML += `<p>Tổng điểm: <strong>${totalScore.toFixed(
+          2
+        )}</strong> / 10 điểm</p>`;
+
+        detailedResults.forEach((result) => {
+          resultHTML += `
+                    <p>Câu ${result.questionNum}: Đúng ${
+            result.correctAnswers
+          }/${result.totalOptions} ý = ${result.score.toFixed(2)} điểm</p>
+                `;
+        });
+
+        resultHTML += `<div style="margin-top: 15px;">
+                <button class="btn btn-secondary" style="padding: 8px 15px; font-size: 13px;" onclick="showDSAnswers()">Xem đáp án đúng</button>
+            </div>
+            <div id="ds-answers-list" style="display: none; margin-top: 15px; padding: 15px; background-color: #e8f4f8; border-radius: 5px;"></div>`;
+
+        resultPanel.innerHTML = resultHTML;
+        resultPanel.classList.add("show");
+      }
+
+      // Xóa đáp án trắc nghiệm khách quan
+      function clearTNAnswers() {
+        document
+          .querySelectorAll("#tn-questions .option.selected")
+          .forEach((option) => {
+            option.classList.remove("selected");
+          });
+        document.getElementById("tn-result").classList.remove("show");
+        document.getElementById("tn-score").textContent = "0";
+      }
+
+      // Xóa đáp án trắc nghiệm đúng sai
+      function clearDSAnswers() {
+        document
+          .querySelectorAll(
+            "#ds-questions .tf-btn.selected-true, #ds-questions .tf-btn.selected-false"
+          )
+          .forEach((btn) => {
+            btn.classList.remove("selected-true", "selected-false");
+          });
+        document.getElementById("ds-result").classList.remove("show");
+        document.getElementById("ds-score").textContent = "0";
+      }
+
+      // Xóa câu trả lời tự luận
+      function clearTLAnswers() {
+        document.querySelectorAll(".essay-answer").forEach((textarea) => {
+          textarea.value = "";
+        });
+        document.querySelectorAll(".hint").forEach((hint) => {
+          hint.style.display = "none";
+          const button = hint.nextElementSibling;
+          if (button) button.textContent = "Xem gợi ý";
+        });
+      }
+
+      // Hàm hỗ trợ: chuyển đáp án từ ký tự sang chỉ số
+      function getCorrectAnswerIndex(answerChar) {
+        switch (answerChar.toUpperCase()) {
+          case "A":
+            return 0;
+          case "B":
+            return 1;
+          case "C":
+            return 2;
+          case "D":
+            return 3;
+          default:
+            return -1;
+        }
+      }
+
+      // Hiển thị đáp án đúng cho trắc nghiệm khách quan
+      function showTNAnswers() {
+        const answersList = document.getElementById("tn-answers-list");
+
+        if (
+          answersList.style.display === "none" ||
+          answersList.style.display === ""
+        ) {
+          let answersHTML = "<h4>Đáp án đúng:</h4>";
+
+          for (let i = 0; i < Math.min(20, tnQuestions.length); i++) {
+            const correctAnswerIndex = getCorrectAnswerIndex(tnAnswers[i]);
+            const correctAnswer = tnQuestions[i].options[correctAnswerIndex];
+            const answerLetter = String.fromCharCode(65 + correctAnswerIndex);
+
+            answersHTML += `<p><strong>Câu ${
+              i + 1
+            }:</strong> ${answerLetter}. ${correctAnswer}</p>`;
+          }
+
+          if (tnQuestions.length > 20) {
+            answersHTML += `<p>... và ${
+              tnQuestions.length - 20
+            } câu tiếp theo</p>`;
+          }
+
+          answersList.innerHTML = answersHTML;
+          answersList.style.display = "block";
+        } else {
+          answersList.style.display = "none";
+        }
+      }
+
+      // Hiển thị đáp án đúng cho trắc nghiệm đúng sai
+      function showDSAnswers() {
+        const answersList = document.getElementById("ds-answers-list");
+
+        if (
+          answersList.style.display === "none" ||
+          answersList.style.display === ""
+        ) {
+          let answersHTML = "<h4>Đáp án đúng:</h4>";
+
+          dsQuestions.forEach((q, index) => {
+            answersHTML += `<p><strong>Câu ${q.number}:</strong>`;
+            q.correct.forEach((isTrue, i) => {
+              answersHTML += ` ${String.fromCharCode(97 + i)}. ${
+                isTrue ? "Đúng" : "Sai"
+              };`;
+            });
+            answersHTML += "</p>";
+          });
+
+          answersList.innerHTML = answersHTML;
+          answersList.style.display = "block";
+        } else {
+          answersList.style.display = "none";
+        }
+      }
+
+      // Tính tổng điểm toàn bài
+      function calculateTotalScore() {
+        let tnScore =
+          parseFloat(document.getElementById("tn-score").textContent) || 0;
+        let dsScore =
+          parseFloat(document.getElementById("ds-score").textContent) || 0;
+        let totalScore = tnScore + dsScore;
+
+        alert(
+          `Tổng điểm của bạn: ${totalScore.toFixed(
+            2
+          )} / 27.5 điểm\n(Trắc nghiệm: ${tnScore.toFixed(
+            2
+          )} + Đúng sai: ${dsScore.toFixed(2)})`
+        );
+      }
+    </script>
+  </body>
+</html>
